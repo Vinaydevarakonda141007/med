@@ -1,7 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const signinForm = document.getElementById('signin-form');
-  const signinContainer = document.getElementById('signin-container');
-  const dashboardContainer = document.getElementById('dashboard-container');
   const reminderForm = document.getElementById('reminder-form');
   const reminderList = document.getElementById('reminder-list');
   const timeSlotBtns = document.querySelectorAll('.time-slot-btn');
@@ -13,12 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (Notification.permission !== 'granted') {
     Notification.requestPermission();
   }
-
-  signinForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    signinContainer.style.display = 'none';
-    dashboardContainer.style.display = 'block';
-  });
 
   reminderForm.addEventListener('submit', (e) => {
     e.preventDefault();
