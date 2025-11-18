@@ -7,32 +7,66 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <nav id="main-nav">
+      <ul>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#reminders">Medicine Reminders</a></li>
+        <li><a href="#doctor-consultation">Doctor Consultation</a></li>
+        <li><a href="#wound-analysis">Wound Analysis</a></li>
+        <li><a href="#health-monitoring">Health Monitoring</a></li>
+        <li><a href="#first-aid">First Aid Tips</a></li>
+        <li><a href="#profile">Profile</a></li>
+      </ul>
+    </nav>
     <div id="app">
-      <div id="signin-container" style="display: none">
-        <h1>Med Set</h1>
-        <form id="signin-form">
-          <input type="text" id="username" placeholder="Username" required />
-          <input type="number" id="age" placeholder="Age" required />
-          <select id="gender" required>
-            <option value="">Select Gender</option>
-            <option value="male">Male</option>
-            <option value="female">Female</option>
-          </select>
-          <input type="number" id="height" placeholder="Height (cm)" required />
-          <input type="number" id="weight" placeholder="Weight (kg)" required />
-          <textarea
-            id="health-issues"
-            placeholder="Existing Health Issues (optional)"
-          ></textarea>
-          <button type="submit">Sign In</button>
-        </form>
-      </div>
       <div id="dashboard-container">
-        <header>
-          <h1>Welcome to Med Set</h1>
-          <button id="profile-btn">Profile</button>
-        </header>
         <main>
+          <section id="dashboard" class="active">
+            <h2>Dashboard</h2>
+            <div class="dashboard-grid">
+              <div class="dashboard-item"><h3>BMI</h3><p id="dashboard-bmi">24.5</p></div>
+              <div class="dashboard-item"><h3>Heart Rate</h3><p>72 bpm</p></div>
+              <div class="dashboard-item"><h3>Blood Pressure</h3><p>120/80</p></div>
+              <div class="dashboard-item"><h3>Steps Today</h3><p>5,423</p></div>
+            </div>
+            <h3>Today's Medicines</h3>
+            <ul id="today-medicines"></ul>
+            <h3>Appointments</h3>
+            <ul id="appointments-list"></ul>
+          </section>
+          <section id="profile">
+            <h2>Profile</h2>
+            <form id="profile-form">
+                <div class="profile-grid">
+                    <div>
+                        <h3>Personal Information</h3>
+                        <input type="text" id="full-name" placeholder="Full Name">
+                        <input type="email" id="email" placeholder="Email">
+                        <select id="gender">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <input type="number" id="age" placeholder="Age">
+                        <input type="number" id="height" placeholder="Height (cm)">
+                        <input type="number" id="weight" placeholder="Weight (kg)">
+                        <input type="text" id="bmi" placeholder="BMI" readonly>
+                    </div>
+                    <div>
+                        <h3>Medical Information</h3>
+                        <input type="text" id="blood-type" placeholder="Blood Type">
+                        <textarea id="health-conditions" placeholder="Existing Health Conditions"></textarea>
+                        <textarea id="allergies" placeholder="Allergies"></textarea>
+                    </div>
+                    <div>
+                        <h3>Emergency Contact</h3>
+                        <input type="text" id="emergency-name" placeholder="Contact Name">
+                        <input type="tel" id="emergency-phone" placeholder="Contact Phone">
+                    </div>
+                </div>
+                <button type="submit">Save Profile</button>
+            </form>
+          </section>
           <section id="reminders">
             <h2>Medicine Reminders</h2>
             <form id="reminder-form">
@@ -50,37 +84,111 @@
           </section>
           <section id="health-monitoring">
             <h2>Health Monitoring</h2>
+            <div id="device-connection">
+                <h3>Connect a Device</h3>
+                <p>Status: <span id="connection-status">Not Connected</span></p>
+                <button id="connect-device-btn">Connect to Device</button>
+                <button id="disconnect-device-btn" style="display: none;">Disconnect</button>
+            </div>
             <div id="google-fit-data">
-              <!-- Google Fit data will be displayed here -->
+                <div class="dashboard-grid">
+                    <div class="dashboard-item">
+                        <h3>Blood Glucose</h3>
+                        <p>95 mg/dL</p>
+                    </div>
+                    <div class="dashboard-item">
+                        <h3>Sleep</h3>
+                        <p>7h 45m</p>
+                    </div>
+                    <div class="dashboard-item">
+                        <h3>Exercise</h3>
+                        <p>30 min</p>
+                    </div>
+                </div>
+                <div class="health-chart">
+                    <h3>Heart Rate Over Time</h3>
+                    <img src="https://i.imgur.com/4l3dY8C.png" alt="Heart rate chart">
+                </div>
             </div>
           </section>
           <section id="doctor-consultation">
             <h2>Doctor Consultation</h2>
-            <ul id="doctor-list">
-              <li>
-                <p>Dr. Smith - Cardiologist</p>
-                <div class="time-slots">
-                  <button class="time-slot-btn" data-doctor="Dr. Smith" data-time="09:00">09:00 AM</button>
-                  <button class="time-slot-btn" data-doctor="Dr. Smith" data-time="10:00">10:00 AM</button>
+            <nav class="submenu-nav">
+                <ul>
+                    <li><a href="#consultation-view" class="active">Consultation</a></li>
+                    <li><a href="#prescriptions-view">Prescriptions</a></li>
+                </ul>
+            </nav>
+
+            <div id="consultation-view" class="submenu-view active">
+                <div id="doctor-search">
+                <input type="text" id="doctor-search-input" placeholder="Search by name or specialty...">
+                <button id="doctor-search-btn">Search</button>
                 </div>
-              </li>
-              <li>
-                <p>Dr. Jones - Dermatologist</p>
-                <div class="time-slots">
-                  <button class="time-slot-btn" data-doctor="Dr. Jones" data-time="15:00">03:00 PM</button>
-                  <button class="time-slot-btn" data-doctor="Dr. Jones" data-time="16:00">04:00 PM</button>
+                <ul id="doctor-list">
+                <li data-name="Dr. Smith" data-specialty="Cardiologist">
+                    <p>Dr. Smith - Cardiologist</p>
+                    <div class="time-slots">
+                    <button class="time-slot-btn" data-doctor="Dr. Smith" data-time="09:00">09:00 AM</button>
+                    <button class="time-slot-btn" data-doctor="Dr. Smith" data-time="10:00">10:00 AM</button>
+                    </div>
+                </li>
+                </ul>
+                <form id="booking-form" style="display: none">
+                <h3 id="booking-header"></h3>
+                <input type="date" id="appointment-date" required />
+                <select id="consultation-type" required>
+                    <option value="" disabled selected>Select consultation type</option>
+                    <option value="audio">Audio Call</option>
+                    <option value="video">Video Chat</option>
+                    <option value="in-person">In-Person</option>
+                </select>
+                <button type="submit">Confirm Booking</button>
+                </form>
+            </div>
+
+            <div id="prescriptions-view" class="submenu-view">
+                <div id="prescription-section">
+                    <h3>Add Prescription</h3>
+                    <form id="prescription-form">
+                        <input type="text" id="prescription-medicine" placeholder="Medicine" required>
+                        <input type="text" id="prescription-dosage" placeholder="Dosage" required>
+                        <input type="text" id="prescription-frequency" placeholder="Frequency" required>
+                        <textarea id="prescription-notes" placeholder="Notes"></textarea>
+                        <button type="submit">Add Prescription</button>
+                    </form>
+                    <h3>Prescriptions</h3>
+                    <ul id="prescription-list"></ul>
                 </div>
-              </li>
-            </ul>
-            <form id="booking-form" style="display: none">
-              <h3 id="booking-header"></h3>
-              <input type="date" id="appointment-date" required />
-              <button type="submit">Confirm Booking</button>
-            </form>
+            </div>
           </section>
           <section id="first-aid">
-            <h2>First Aid Tips</h2>
-            <!-- First aid tips will be added here -->
+            <h2>First Aid Tips for Minor Injuries</h2>
+            <div class="tip">
+              <h3>Cuts and Scrapes</h3>
+              <p>1. <strong>Stop the Bleeding:</strong> Apply gentle pressure with a clean cloth or bandage.</p>
+              <p>2. <strong>Clean the Wound:</strong> Rinse the wound with water. Keep soap out of the wound.</p>
+            </div>
+            <div class="tip">
+                <h3>Burns (Minor)</h3>
+                <p>1. <strong>Cool the burn:</strong> Hold under cool (not cold) running water for about 10-15 minutes.</p>
+                <p>2. <strong>Cover the burn:</strong> Cover with a sterile gauze bandage. Don't use fluffy cotton.</p>
+                <p>3. <strong>Don't break blisters:</strong> If blisters form, don't break them.</p>
+            </div>
+            <div class="tip">
+                <h3>Insect Bites & Stings</h3>
+                <p>1. <strong>Remove the stinger:</strong> If the stinger is still in the skin, remove it by scraping over it with a credit card or your fingernail.</p>
+                <p>2. <strong>Apply a cold pack:</strong> Use a cloth dampened with cold water or filled with ice.</p>
+                <p>3. <strong>Apply a cream:</strong> Use a hydrocortisone cream or calamine lotion to reduce itching.</p>
+            </div>
+            <div class="tip">
+                <h3>Sprains</h3>
+                <p>Remember <strong>R.I.C.E.</strong>:</p>
+                <p><strong>R</strong>est: Rest the injured limb.</p>
+                <p><strong>I</strong>ce: Apply ice for 15-20 minutes every 2-3 hours.</p>
+                <p><strong>C</strong>ompression: Use a compression bandage to reduce swelling.</p>
+                <p><strong>E</strong>levation: Keep the injured limb elevated above heart level.</p>
+            </div>
           </section>
           <section id="wound-analysis">
             <h2>Wound Analysis</h2>
